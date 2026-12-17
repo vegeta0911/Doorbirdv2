@@ -1,7 +1,13 @@
 <IfModule mod_authz_core.c>
 	require all denied
-<IfModule>
+    <FilesMatch "\.(png|jpe?g|gif|webp)$">
+		Require all granted
+	</FilesMatch>
+</IfModule>
 <IfModule !mod_authz_core.c>
 	Order allow,deny
 	Deny from all
-<IfModule>
+    <FilesMatch "\.(png|jpe?g|gif|webp)$">
+		Require all granted
+	</FilesMatch>
+</IfModule>
